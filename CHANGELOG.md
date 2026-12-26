@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Ad-hoc sign the macOS app so a downloaded copy opens. 1.1.0 was missing the bundle signature, and macOS reported the app as damaged.
+
 ## 1.1.0
 
 - Desktop app for macOS. The same local server runs inside Electron, with a bundled ffmpeg and update checks against GitHub Releases.

@@ -1,6 +1,6 @@
 {
   "name": "wav-to-mp3",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "description": "Local page that converts WAV files to MP3 with ffmpeg.",
@@ -18,9 +18,9 @@
     "dev": "electron .",
     "smoke": "node scripts/smoke.mjs",
     "predist": "node scripts/fetch-ffmpeg.mjs",
-    "dist": "electron-builder",
+    "dist": "node scripts/dist.mjs",
     "predist:mac": "node scripts/fetch-ffmpeg.mjs",
-    "dist:mac": "electron-builder --mac",
+    "dist:mac": "node scripts/dist-mac.mjs",
     "predist:win": "node scripts/fetch-ffmpeg.mjs",
     "dist:win": "electron-builder --win",
     "predist:linux": "node scripts/fetch-ffmpeg.mjs",
@@ -55,7 +55,8 @@
     "mac": {
       "category": "public.app-category.music",
       "icon": "build/icon.png",
-      "identity": null,
+      "identity": "-",
+      "hardenedRuntime": false,
       "gatekeeperAssess": false,
       "target": [
         "dmg",
