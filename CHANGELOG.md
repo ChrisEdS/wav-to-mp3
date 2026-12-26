@@ -4,6 +4,7 @@
 
 - Desktop app for macOS. The same local server runs inside Electron, with a bundled ffmpeg and update checks against GitHub Releases.
 - The first desktop release ships macOS installers. Windows and Linux installers are not part of 1.1.0.
+- A later version tag builds macOS, Windows, and Linux installers in GitHub Actions and attaches them to the release.
 
 ## 1.0.0
 

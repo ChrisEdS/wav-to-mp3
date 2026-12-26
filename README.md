@@ -46,7 +46,9 @@ npm run dist:linux
 
 `npm run dist` builds all three into `release/`.
 
-The first desktop release, 1.1.0, contains the macOS installers built on this Mac. The installed app reads the GitHub Release when it checks for an update. Windows and Linux installers are not in 1.1.0.
+The first desktop release, [1.1.0](https://github.com/ChrisEdS/wav-to-mp3/releases/tag/v1.1.0), contains the macOS installers built on this Mac. The installed app reads the GitHub Release when it checks for an update. Windows and Linux installers are not in 1.1.0.
+
+A later version tag such as `v1.2.0` starts the GitHub Action in `.github/workflows/release.yml`. It builds the installers on macOS, Windows, and Linux and attaches them to that release.
 
 macOS and Windows builds are unsigned. Gatekeeper and SmartScreen warn until the app is signed and, on macOS, notarized. Auto-update on macOS needs a signed zip. There is no Windows ARM ffmpeg, so the Windows build is x64. Linux packages are x64 and arm64. This Mac cannot execute the Windows or Linux binaries.
 
