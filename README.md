@@ -36,7 +36,7 @@ npm run dev
 
 `npm run dev` runs that download, then opens the window.
 
-Packaging is local. A git push does not build or publish the desktop app. There is no GitHub Action for it.
+Packaging is local. A normal git push does not build or publish the desktop app.
 
 ```bash
 npm run dist:mac
@@ -46,11 +46,7 @@ npm run dist:linux
 
 `npm run dist` builds all three into `release/`.
 
-```bash
-GH_TOKEN=... npm run dist:publish
-```
-
-That publishes a GitHub Release the installed app can see as an update.
+The first desktop release, 1.1.0, contains the macOS installers built on this Mac. The installed app reads the GitHub Release when it checks for an update. Windows and Linux installers are not in 1.1.0.
 
 macOS and Windows builds are unsigned. Gatekeeper and SmartScreen warn until the app is signed and, on macOS, notarized. Auto-update on macOS needs a signed zip. There is no Windows ARM ffmpeg, so the Windows build is x64. Linux packages are x64 and arm64. This Mac cannot execute the Windows or Linux binaries.
 

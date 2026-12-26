@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
-- Desktop app for macOS, Windows, and Linux. The same local server runs inside Electron, with a bundled ffmpeg and update checks against GitHub Releases.
+- Desktop app for macOS. The same local server runs inside Electron, with a bundled ffmpeg and update checks against GitHub Releases.
+- The first desktop release ships macOS installers. Windows and Linux installers are not part of 1.1.0.
 
 ## 1.0.0
 
