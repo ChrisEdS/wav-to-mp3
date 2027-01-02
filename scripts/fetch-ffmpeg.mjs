@@ -1,6 +1,5 @@
 import { execFile } from "node:child_process";
 import { access, chmod, mkdir, rename, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { gunzipSync } from "node:zlib";
@@ -42,7 +41,7 @@ async function saveBinary(target) {
     process.stdout.write(`Downloading ${target.asset}\n`);
     const packed = await download(`${base}/${target.asset}`);
     const binary = packed[0] === 0x1f && packed[1] === 0x8b ? gunzipSync(packed) : packed;
-    const partial = path.join(tmpdir(), `${target.asset}.part`);
+    const partial = `${dest}.part`;
     await writeFile(partial, binary);
     await rename(partial, dest);
     await chmod(dest, 0o755);

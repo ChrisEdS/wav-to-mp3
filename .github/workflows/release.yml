@@ -15,10 +15,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run dist:mac -- --arm64 --x64
+      - run: npm run dist:mac -- --arm64 --x64 --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: mac
@@ -34,10 +34,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run dist:win -- --x64
+      - run: npm run dist:win -- --x64 --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: windows
@@ -52,10 +52,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run dist:linux -- --x64
+      - run: npm run dist:linux -- --x64 --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: linux-x64
@@ -71,10 +71,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run dist:linux -- --arm64
+      - run: npm run dist:linux -- --arm64 --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: linux-arm64

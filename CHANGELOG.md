@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Publish the desktop installers from the release Action. The 1.2.0 tag did not produce a release: the Windows ffmpeg download could not be moved into place, the Linux packages needed an author email, and the macOS build tried to publish before the release job.
+
 ## 1.2.0
 
 - Convert FLAC files to MP3 as well as WAV. Other files are still refused.

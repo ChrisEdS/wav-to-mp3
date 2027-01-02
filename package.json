@@ -1,10 +1,13 @@
 {
   "name": "wav-to-mp3",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "type": "module",
   "description": "Local page that converts WAV files to MP3 with ffmpeg.",
-  "author": "ChrisEdS",
+  "author": {
+    "name": "ChrisEdS",
+    "email": "christian.scherm@suse.com"
+  },
   "homepage": "https://github.com/ChrisEdS/wav-to-mp3",
   "repository": {
     "type": "git",
