@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile as fsRead, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -47,7 +47,23 @@ try {
     (error) => ({ stdout: `${error.stdout || ""}\n${error.stderr || ""}` }),
   );
   if (!stdout.includes("Audio: mp3")) throw new Error(stdout);
-  process.stdout.write(`smoke ok ${mp3.length} bytes on ${started.url}\n`);
+
+  const wavPath = path.join(dir, "smoke.wav");
+  const flacPath = path.join(dir, "smoke.flac");
+  await writeFile(wavPath, wavBytes());
+  await execFileAsync(ffmpegPath, ["-hide_banner", "-nostdin", "-y", "-i", wavPath, flacPath]);
+  const flac = await fsRead(flacPath);
+  const flacResponse = await fetch(`${started.url}/api/convert?name=Smoke.flac&bitrate=320`, {
+    method: "POST",
+    headers: { "Content-Type": "application/octet-stream" },
+    body: flac,
+  });
+  if (!flacResponse.ok) throw new Error(await flacResponse.text());
+  const flacMp3 = Buffer.from(await flacResponse.arrayBuffer());
+  if (flacMp3.subarray(0, 3).toString() !== "ID3" && flacMp3[0] !== 0xff) {
+    throw new Error("flac response is not an MP3");
+  }
+  process.stdout.write(`smoke ok ${mp3.length} bytes wav, ${flacMp3.length} bytes flac on ${started.url}\n`);
 } finally {
   await stopServer();
   await rm(dir, { recursive: true, force: true });

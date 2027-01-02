@@ -43,15 +43,15 @@ async function handleConvert(req, res, url) {
   }
 
   const originalName = safeDownloadName(url.searchParams.get("name") || "audio.wav");
-  const mp3Name = originalName.replace(/\.(wav|wave)$/i, "") + ".mp3";
+  const mp3Name = originalName.replace(/\.(wav|wave|flac)$/i, "") + ".mp3";
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "wav-to-mp3-"));
-  const inputPath = path.join(dir, "input.wav");
+  const inputPath = path.join(dir, "input");
   const outputPath = path.join(dir, "output.mp3");
 
   try {
     await writeBody(req, inputPath, MAX_BYTES);
-    if (!(await looksLikeWav(inputPath))) {
-      return sendJson(res, 400, { error: "not-wav" });
+    if (!(await looksLikeSupportedAudio(inputPath))) {
+      return sendJson(res, 400, { error: "unsupported" });
     }
 
     await runFfmpeg(inputPath, outputPath, bitrate, res);
@@ -127,11 +127,12 @@ async function writeBody(req, dest, maxBytes) {
   }
 }
 
-async function looksLikeWav(filePath) {
+async function looksLikeSupportedAudio(filePath) {
   const handle = await fs.open(filePath, "r");
   try {
     const buffer = Buffer.alloc(12);
     const { bytesRead } = await handle.read(buffer, 0, 12, 0);
+    if (bytesRead >= 4 && buffer.toString("ascii", 0, 4) === "fLaC") return true;
     if (bytesRead < 12) return false;
     const id = buffer.toString("ascii", 0, 4);
     const wave = buffer.toString("ascii", 8, 12);

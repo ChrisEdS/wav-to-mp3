@@ -14,9 +14,9 @@ let lang = "en";
 const copy = {
   en: {
     title: "WAV to MP3",
-    lede: "Drop one or more WAV files here. Conversion stays on this computer, and you download the MP3s when they are ready.",
+    lede: "Drop one or more WAV or FLAC files here. Conversion stays on this computer, and you download the MP3s when they are ready.",
     quality: "Quality",
-    drop: "Drop WAV files here",
+    drop: "Drop WAV or FLAC files here",
     choose: "or choose files",
     download: "Download",
     downloadAll: "All as ZIP",
@@ -26,8 +26,9 @@ const copy = {
     uploading: "Uploading",
     converting: "Converting",
     done: "Done",
-    wavOnly: "WAV files only.",
-    "not-wav": "This is not a WAV file.",
+    wavOnly: "WAV and FLAC files only.",
+    unsupported: "This is not a WAV or FLAC file.",
+    "not-wav": "This is not a WAV or FLAC file.",
     empty: "The file is empty.",
     "too-large": "The file is too large (maximum 500 MB).",
     "bad-bitrate": "Unknown bitrate.",
@@ -41,9 +42,9 @@ const copy = {
   },
   de: {
     title: "WAV zu MP3",
-    lede: "Zieh eine oder mehrere WAV-Dateien hierher. Die Umwandlung bleibt auf diesem Rechner, die MP3s lädst du danach herunter.",
+    lede: "Zieh eine oder mehrere WAV- oder FLAC-Dateien hierher. Die Umwandlung bleibt auf diesem Rechner, die MP3s lädst du danach herunter.",
     quality: "Qualität",
-    drop: "WAV-Dateien hierher ziehen",
+    drop: "WAV- oder FLAC-Dateien hierher ziehen",
     choose: "oder auswählen",
     download: "Herunterladen",
     downloadAll: "Alle als ZIP",
@@ -53,8 +54,9 @@ const copy = {
     uploading: "Hochladen",
     converting: "Umwandeln",
     done: "Fertig",
-    wavOnly: "Nur WAV-Dateien.",
-    "not-wav": "Das ist keine WAV-Datei.",
+    wavOnly: "Nur WAV- und FLAC-Dateien.",
+    unsupported: "Das ist keine WAV- oder FLAC-Datei.",
+    "not-wav": "Das ist keine WAV- oder FLAC-Datei.",
     empty: "Die Datei ist leer.",
     "too-large": "Die Datei ist zu groß (maximal 500 MB).",
     "bad-bitrate": "Unbekannte Bitrate.",
@@ -103,8 +105,8 @@ function formatBytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function isWav(file) {
-  return /\.(wav|wave)$/i.test(file.name);
+function isSupported(file) {
+  return /\.(wav|wave|flac)$/i.test(file.name);
 }
 
 function addFiles(fileList) {
@@ -112,7 +114,7 @@ function addFiles(fileList) {
     const job = createJob(file);
     jobs.push(job);
     list.append(job.element);
-    if (!isWav(file)) {
+    if (!isSupported(file)) {
       setJobState(job, "error", "wavOnly");
       continue;
     }
@@ -256,7 +258,7 @@ function updateActions() {
 }
 
 function mp3NameFor(filename) {
-  return filename.replace(/\.(wav|wave)$/i, "") + ".mp3";
+  return filename.replace(/\.(wav|wave|flac)$/i, "") + ".mp3";
 }
 
 const crcTable = new Uint32Array(256);

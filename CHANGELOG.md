@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Convert FLAC files to MP3 as well as WAV. Other files are still refused.
+
 ## 1.1.1
 
 - Ad-hoc sign the macOS app so a downloaded copy opens. 1.1.0 was missing the bundle signature, and macOS reported the app as damaged.
